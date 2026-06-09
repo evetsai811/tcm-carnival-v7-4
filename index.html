@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中醫嘉年華｜體質探索站 V7.4</title>
+<style>
+:root{--green:#2f7442;--green2:#4fa35f;--deep:#234d32;--cream:#fff8e9;--paper:#fffdf7;--wood:#a36f38;--line:#ead8b7;--text:#3c3328;--muted:#786f61;--sage:#e8f3d7;--pink:#fff0f1;--gold:#efc769;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 14% 8%,rgba(255,223,145,.44) 0 8%,transparent 9%),radial-gradient(circle at 89% 16%,rgba(190,224,151,.42) 0 15%,transparent 16%),linear-gradient(180deg,#fff9df 0%,#eef9e8 56%,#fff5e4 100%);}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:rgba(255,253,247,.55);box-shadow:0 0 42px rgba(79,94,55,.12)}
+.screen{min-height:100vh;padding:16px 18px 18px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at -10% 6%,rgba(112,162,82,.12) 0 16%,transparent 17%),radial-gradient(ellipse at 108% 16%,rgba(112,162,82,.11) 0 16%,transparent 17%),radial-gradient(ellipse at 8% 98%,rgba(230,184,112,.12) 0 14%,transparent 15%)}
+.screen:after{content:"";position:absolute;right:22px;top:28px;width:28px;height:14px;background:#7da95b;border-radius:80% 0 80% 0;opacity:.35;transform:rotate(-25deg);box-shadow:-18px 14px 0 rgba(125,169,91,.28)}
+.content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}.hidden{display:none!important}.center{text-align:center}
+.footer{position:relative;z-index:2;text-align:center;color:#807867;font-size:.72rem;line-height:1.45;padding-top:10px;margin-top:8px}
+h1{font-size:2.15rem;line-height:1.12;margin:8px 0 3px;color:var(--green);letter-spacing:.05em;text-shadow:0 3px #fff;font-weight:1000;text-align:center}
+h2{font-size:1.35rem;margin:10px 0 14px;text-align:center;color:var(--green);font-weight:1000;letter-spacing:.03em}h3{font-size:1.12rem;margin:8px 0;color:var(--green);text-align:center}
+.posterHero{position:relative;margin:-16px -18px 0;height:100vh;min-height:720px;background:#fff6d8;overflow:hidden}
+.posterHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.heroOverlay{position:absolute;left:22px;right:22px;bottom:20px;text-align:center}
+.heroTitle{font-size:2.15rem;line-height:1.15;color:#2f7442;font-weight:1000;letter-spacing:.05em;text-shadow:0 2px #fff}
+.heroSub{font-size:1.1rem;color:#77512b;font-weight:800;margin:8px 0 10px}
+.ribbon{display:inline-block;margin:0 auto 8px;padding:5px 16px;border-radius:999px;background:rgba(238,214,142,.82);color:#6a4b25;font-weight:900;letter-spacing:.08em}
+.btn{width:100%;border:0;border-radius:999px;padding:14px 16px;margin:7px 0;background:linear-gradient(180deg,#59ad65,#2f8548);color:#fff;font-size:1.04rem;font-weight:1000;box-shadow:0 9px 17px rgba(45,120,65,.22);cursor:pointer}
+.btn.secondary{background:rgba(255,247,232,.72);color:#75512e;border:1px solid #ddc7a3;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stepper{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px;position:relative}.stepper:before{content:"";position:absolute;left:22px;right:22px;top:50%;height:2px;background:linear-gradient(90deg,rgba(125,169,91,.18),rgba(125,169,91,.55),rgba(125,169,91,.18));z-index:0}
+.step{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fffaf0;border:2px solid #ded0b4;color:#8b7754;font-weight:900;font-size:.92rem;position:relative;z-index:1;box-shadow:0 2px 5px rgba(90,100,60,.08)}.step.active{background:var(--green);color:white;border-color:var(--green);transform:scale(1.05)}
+.genderGrid{display:grid;gap:14px;margin-top:6px}.genderChoice{display:grid;grid-template-columns:78px 1fr 24px;align-items:center;gap:8px;background:rgba(238,249,231,.72);border:0;border-radius:26px;padding:12px;cursor:pointer;box-shadow:0 8px 18px rgba(108,129,83,.08)}.genderChoice.female{background:rgba(255,240,243,.75)}.genderChoice.selected{outline:3px solid rgba(47,116,66,.25);box-shadow:0 0 0 5px rgba(76,154,94,.12)}.face{width:64px;height:64px;border-radius:22px;background:#fff;border:1px solid #ecdcc4;display:flex;align-items:center;justify-content:center;font-size:2.2rem}.genderText{font-size:1.28rem;font-weight:1000;color:var(--green)}.female .genderText{color:#b84d61}
+.card{background:rgba(255,253,248,.42);border:0;border-radius:28px;padding:10px 6px;text-align:center;box-shadow:none}.progress{height:7px;background:#eee3cf;border-radius:999px;overflow:hidden;margin:0 8px 16px}.progressBar{height:100%;width:0%;background:linear-gradient(90deg,#91bf67,#2f8548)}
+.questionTitle{font-size:1rem;font-weight:900;margin-bottom:10px;color:#7b5a37}.questionText{font-size:1.26rem;font-weight:1000;line-height:1.7;margin:12px 0 8px;letter-spacing:.02em}
+.mascot{height:210px;margin:4px auto 8px;display:flex;align-items:center;justify-content:center;overflow:visible}.mascot img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(80,92,55,.12))}.mascot.large{height:250px}.mascot.adviceMascot{height:190px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 2px}.scoreWrap{text-align:center;cursor:pointer}.scoreNum{font-weight:900;margin-bottom:7px;font-size:1.18rem}.scoreBtn{width:34px;height:34px;border:2px solid #d6c6ad;border-radius:50%;background:rgba(255,255,255,.55);margin:auto}.scoreBtn.selected{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(47,116,66,.14)}.scoreLabel{font-size:.66rem;line-height:1.25;margin-top:8px;color:#403830;font-weight:700}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.tip{background:rgba(255,248,232,.58);border:0;border-radius:22px;padding:12px 14px;margin:12px 0;line-height:1.7;font-size:.9rem;box-shadow:0 6px 16px rgba(107,126,79,.06)}
+.table{width:100%;border-collapse:collapse;border-radius:17px;overflow:hidden;background:rgba(255,255,255,.6);font-size:.8rem}.table th,.table td{padding:8px 5px;border-bottom:1px solid #efe3cf;vertical-align:middle}.track{height:10px;background:#eee2d1;border-radius:999px;overflow:hidden;min-width:68px}.fill{height:100%;background:linear-gradient(90deg,#f1a05b,#63ad66)}.mini{width:42px;height:42px;border-radius:13px;object-fit:contain;vertical-align:middle;margin-right:4px;background:#fff8df;border:0}
+.resultCard{position:relative;background:linear-gradient(180deg,rgba(255,247,216,.84),rgba(255,253,248,.72));border:0;border-radius:32px;padding:16px 12px;text-align:center;box-shadow:0 10px 25px rgba(112,130,88,.12);overflow:hidden}.resultTitle{font-size:1.42rem;font-weight:1000;color:var(--green);line-height:1.45}.typeNames{font-size:1.7rem}.animalLine{font-size:1rem;color:#8a5a2c}.bigScore{font-size:2rem;font-weight:1000;color:var(--green);line-height:1;margin:8px 0}.judge{display:inline-block;background:rgba(47,116,66,.92);color:white;border-radius:999px;padding:8px 16px;font-weight:900}
+.posterRibbon{display:inline-block;margin:10px auto;padding:7px 15px;background:#efe0b0;border-radius:999px;color:#70512c;font-weight:900;letter-spacing:.05em;text-align:center;width:100%}.softTable{display:grid;gap:7px;margin:10px 0}.scoreRow{display:grid;grid-template-columns:1fr 64px 64px;gap:6px;align-items:center;background:rgba(255,255,255,.62);border-radius:18px;padding:7px 8px;font-size:.82rem}.scoreRow span{font-weight:900}.scoreRow em{font-style:normal;color:#2f7442;font-weight:900}
+.advicePoster{margin:12px 0;background:rgba(255,253,248,.7);border:0;border-radius:28px;padding:10px;box-shadow:0 8px 20px rgba(112,130,88,.1)}.advice{display:grid;grid-template-columns:46px 1fr;gap:9px;align-items:start;background:rgba(255,250,240,.72);border:0;border-radius:18px;padding:10px;margin:8px 0;line-height:1.55;font-size:.88rem}.iconBox{width:40px;height:40px;border-radius:15px;background:#edf8df;display:flex;align-items:center;justify-content:center;font-weight:900;color:#2f7442}.disclaimer{font-size:.75rem;color:#7b776d;text-align:center;line-height:1.55}.smallList{text-align:left;line-height:1.65;font-size:.88rem;margin:6px 0;padding-left:20px}
+@media(max-width:390px){.app{max-width:100%}.screen{padding:14px 14px 16px}.questionText{font-size:1.14rem}.mascot{height:185px}.posterHero{margin:-14px -14px 0}.heroTitle{font-size:1.9rem}}
+</style></head>
+<body>
+<div class="app">
+<section id="home" class="screen" style="padding:0"><div class="content center"><div class="posterHero"><img src="assets/cover-v74.png" alt="九隻動物森林體質夥伴"><div class="heroOverlay"><div class="ribbon">探索體質 × 認識自己 × 養生保健</div><div class="heroTitle">中醫體質檢測嘉年華</div><div class="heroSub">Chinese Medicine Carnival</div><button class="btn" onclick="go('gender')">開始檢測</button><button class="btn secondary" onclick="alert('本問卷僅供健康促進與衛教參考，非醫療診斷。')">關於中醫體質</button><div class="footer">三義慈濟中醫醫院<br>健康臺灣深耕計畫</div></div></div></div></section>
+<section id="gender" class="screen hidden"><div class="content"><div class="stepper"><div class="step active">1</div><div class="step">2</div><div class="step">3</div><div class="step">4</div><div class="step">5</div></div><h2>請選擇您的性別</h2><div class="genderGrid"><div class="genderChoice" onclick="selectGender('male',this)"><div class="face">👦</div><div class="genderText">男性</div><div>›</div></div><div class="genderChoice female" onclick="selectGender('female',this)"><div class="face">👧</div><div class="genderText">女性</div><div>›</div></div></div><div class="mascot"><img src="assets/sloth-2.png"></div><div class="tip">本問卷會依性別調整部分題目。所有結果僅供衛教參考。</div><div class="nav"><button class="btn secondary" onclick="go('home')">回首頁</button><button id="genderNext" class="btn" disabled onclick="startStage1()">下一步</button></div></div><div class="footer">三義慈濟中醫醫院<br>健康臺灣深耕計畫</div></section>
+<section id="question" class="screen hidden"><div class="content"><div id="stepper" class="stepper"></div><div class="card"><div class="progress"><div id="progressBar" class="progressBar"></div></div><div id="qCount" class="questionTitle"></div><div id="qText" class="questionText"></div><div id="mascot" class="mascot"></div><div id="scale" class="scale"></div></div><div id="animalTip" class="tip"></div><div class="nav"><button class="btn secondary" onclick="prevQ()">上一題</button><button id="nextBtn" class="btn" onclick="nextQ()">下一題</button></div></div><div class="footer">三義慈濟中醫醫院<br>健康臺灣深耕計畫</div></section>
+<section id="stage1Result" class="screen hidden"><div class="content"><div class="stepper"><div class="step">1</div><div class="step active">2</div><div class="step">3</div><div class="step">4</div><div class="step">5</div></div><h2>第1階段結果</h2><div id="resultAnimalPreview" class="mascot large"></div><div id="scoreTable"></div><div id="stage1Conclusion" class="tip"></div><button class="btn" onclick="startStage2()">進入對應體質問卷</button></div><div class="footer">三義慈濟中醫醫院<br>健康臺灣深耕計畫</div></section>
+<section id="final" class="screen hidden"><div class="content"><div class="stepper"><div class="step">1</div><div class="step">2</div><div class="step">3</div><div class="step active">4</div><div class="step">5</div></div><div class="resultCard"><div id="finalMascot" class="mascot large"></div><div class="resultTitle" id="finalTitle"></div><div class="bigScore" id="finalScore"></div><div class="judge" id="finalJudge"></div></div><div id="finalDetails"></div><h2>專屬養生建議</h2><div id="adviceMascot" class="mascot adviceMascot"></div><div id="finalAdvice"></div><div class="nav"><button class="btn" onclick="downloadResultCard()">下載體質卡</button><button class="btn secondary" onclick="restart()">重新檢測</button></div><p class="disclaimer">本問卷僅供健康促進與衛教參考，非醫療診斷。如有疑問，建議諮詢專業中醫師。</p></div><div class="footer">三義慈濟中醫醫院<br>健康臺灣深耕計畫</div></section>
+</div>
+<script>
+
+let gender=null,mode="",current=0,answers=[],stage2Queue=[],stage2Results=[],lastValidResults=[];
+const labels=["完全沒有","有一點","有時候","經常","總是這樣"];
+const meta={
+ shiRe:{name:"實熱體質",animal:"小龍",folder:"dragon",tip:"小龍提醒：留意上火、口乾與燥熱感。",traits:["容易口乾、口苦或口瘡","怕熱、容易煩躁","小便偏黃或便秘"],advice:["飲食：多選空心菜、冬瓜、苦瓜、絲瓜、芹菜、柿子、火龍果等，少辛辣油炸。","茶飲：可參考綠豆薏仁茶、薄荷菊花茶；胃寒者薄荷需慎用。","生活：避免長期熬夜與壓力過大，保持規律作息。"]},
+ xuRe:{name:"虛熱體質",animal:"台灣藍鵲",folder:"magpie",tip:"藍鵲提醒：身體需要滋潤與安定。",traits:["手腳心熱或口乾咽燥","皮膚口唇偏乾","容易失眠、多夢或眼睛乾澀"],advice:["飲食：可選白花椰菜、綠花椰菜、蕃茄、山藥、蘋果、藍莓、檸檬等，搭配優質蛋白質。","茶飲：可參考蘆根麥冬飲；清潤安神。","生活：避免熬夜與過度消耗，重視睡眠品質。"]},
+ xuHan:{name:"虛寒體質",animal:"烏龜",folder:"turtle",tip:"烏龜提醒：慢慢暖起來，身體會更舒服。",traits:["怕冷、手腳冰冷","吃冷食容易不舒服","精神不振、容易疲倦"],advice:["飲食：適合溫熱食物，如紅棗、桂圓、薑、山藥、黑芝麻等；少冰冷生食。","茶飲：可參考人參茶；體質特殊或慢性病者先詢問醫師。","生活：注意保暖，避免冷氣直吹，規律活動促進循環。"]},
+ tanShiRe:{name:"痰濕熱體質",animal:"浣熊",folder:"raccoon",tip:"浣熊提醒：清爽一點，身體更輕盈。",traits:["形體肥胖或腹部肥滿","口黏、口苦或胸悶","大便黏膩、疲倦沉重"],advice:["飲食：可選薏仁、大麥、玉米、冬瓜、絲瓜、海帶、菇類、綠茶等；少油膩甜食與含糖飲料。","茶飲：可參考山藥薏仁茶、薏米茶、赤小豆茶。","生活：增加規律活動，避免久坐，留意口苦、黏膩感與排便狀況。"]},
+ qiXu:{name:"氣虛體質",animal:"樹懶",folder:"sloth",tip:"樹懶提醒：慢慢來，也要記得休息。",traits:["容易疲倦或氣短","說話聲音低弱","容易感冒、出虛汗"],advice:["飲食：可選小米、糙米、黑米、黃豆、南瓜、山藥、菇類等，搭配足夠蛋白質。","茶飲：可參考黨參黃耆茶；補中益氣。","生活：避免過勞，循序漸進運動，如八段錦與緩和伸展。"]},
+ xueXu:{name:"血虛體質",animal:"兔子",folder:"bunny",tip:"兔兔提醒：要好好照顧自己的能量。",traits:["面色或口唇偏淡","容易頭暈眼花","睡眠品質不佳或多夢"],advice:["飲食：可選黑芝麻、黃豆、紅豆、菠菜、紅莧菜、葡萄、龍眼、桑椹等。","茶飲：可參考養血湯；內容含當歸、黃耆、生薑等，使用前可諮詢中醫師。","生活：重視睡眠與營養均衡，避免長期熬夜。"]},
+ qiYu:{name:"氣鬱體質",animal:"獨角獸",folder:"unicorn",tip:"獨角獸提醒：給自己一點舒服的空間。",traits:["情緒低落、多愁善感","容易焦慮、緊張","常嘆氣或胸脅不舒"],advice:["飲食：可選蕎麥、金針菜、韭菜、洋蔥、柑橘、柳丁、檸檬、山楂等。","茶飲：可參考佛手玫瑰茶；疏肝理氣、放鬆情緒。","生活：保持心情舒暢，練習呼吸放鬆與戶外散步。"]},
+ xueYu:{name:"血瘀體質",animal:"貓咪",folder:"cat",tip:"貓咪提醒：伸展一下，讓循環更順。",traits:["膚色暗沉或容易瘀青","身體某處疼痛","黑眼圈、褐斑或健忘"],advice:["飲食：可選糙米、黑米、紅豆、甜菜、菠菜、茄子、薑黃、玫瑰花、蓮花、醋等。","茶飲：可參考山楂益母茶；幫助活血與消食。","生活：避免久坐，維持活動量，若疼痛持續建議諮詢醫師。"]},
+ pingHe:{name:"平和體質",animal:"小鹿",folder:"deer",tip:"小鹿提醒：保持平衡就是最好的養生。",traits:["精神體力較穩定","睡眠與飲食大致正常","能適應環境變化"],advice:["飲食：均衡攝取全穀雜糧、蔬菜、水果與優質蛋白質。","運動：維持規律運動與伸展，避免久坐。","生活：保持規律作息與愉快心情。平和體質需 ≥60 分才成立。"]}
+};
+function imageOf(key,role){
+ const f=meta[key].folder; const ext=(f==="cat"&&role==="3")||(f==="sloth"&&role==="3")?".jpg":".png";
+ return `assets/${f}-${role}${ext}`;
+}
+const typeMap=[{key:"shiRe",qs:[0,1]},{key:"xuRe",qs:[2,3]},{key:"xuHan",qs:[4,5]},{key:"tanShiRe",qs:[6,7]},{key:"qiXu",qs:[8,9]},{key:"xueXu",qs:[10,11]},{key:"qiYu",qs:[12,13]},{key:"xueYu",qs:[14,15]}];
+const stage1=["您怕熱而耐寒嗎？","您容易上火（常有咽喉痛、舌瘡、口腔潰瘍、口、鼻、唇乾熱感或生瘡癤）嗎？","您感到手腳心發熱嗎？","您皮膚或口唇乾嗎？","您手腳發涼嗎？","您感到怕冷、衣服比別人穿得多嗎？","您面部或鼻部有油膩感或者油亮發光嗎？","您大便黏滯不爽、有解不盡的感覺嗎？","您容易疲乏，即使休息後仍覺得累嗎？","您說話聲音低弱無力嗎？","您的面色蒼白或面色黃而無光澤嗎？","您容易頭暈眼花嗎？（特別是下蹲起立時）","您容易精神緊張、焦慮不安嗎？","您無緣無故嘆氣嗎？","您身體上有哪裡疼痛嗎？","您面色晦黯或容易出現褐斑嗎？"];
+const stage2={shiRe:["您怕熱而耐寒嗎？","您喜歡吃寒涼飲食，或耐受寒涼藥物嗎？","您容易上火（常有咽喉痛、舌瘡、口腔潰瘍、口、鼻、唇乾熱感或生瘡癤）嗎？","您舌體偏紅嗎？","您容易口乾，渴喜冷飲嗎？","您的性慾較強嗎？","您形體強壯結實嗎？","您小便色黃嗎？"],xuRe:["您感到手腳心發熱嗎？","您感覺身體、臉上發熱嗎？","您皮膚或口唇乾嗎？","您口唇的顏色比一般人紅嗎？","您容易便秘或大便乾燥嗎？","您面部兩顴潮紅或偏紅嗎？","您感到眼睛乾澀嗎？","您感到口乾咽燥，總想喝水嗎？"],xuHan:["您手腳發涼嗎？","您的胃脘部、背部或腰膝部怕冷嗎？","您感到怕冷、衣服比別人穿得多嗎？","您比一般人耐受不了寒冷（冬天的寒冷，夏天的冷氣空調、電扇等）嗎？","您比別人容易患感冒嗎？","您吃喝涼的東西會感到不舒服或怕吃喝涼東西嗎？","您受涼或吃喝涼的東西後，容易腹瀉（拉肚子）嗎？"],tanShiRe:["您面部或鼻部有油膩感或者油亮發光嗎？","您容易生痤瘡或瘡癤嗎？","您感到口苦或嘴裡有異味嗎？","您大便黏滯不爽、有解不盡的感覺嗎？","您小便時尿道有發熱感、尿色濃（深）嗎？",{female:"您帶下色黃（白帶顏色發黃）嗎？限女性答",male:"您的陰囊部位潮濕嗎？限男性答"}],qiXu:["您容易疲乏嗎？","您容易氣短（呼吸短促，接不上氣）嗎？","您容易心慌嗎？","您容易頭暈或站起時眩暈嗎？","您比別人容易感冒嗎？","您喜歡安靜、懶得說話嗎？","您說話聲音低弱無力嗎？","您活動量稍大就容易出虛汗嗎？"],xueXu:["您的面色蒼白或面色黃而無光澤嗎？","您容易頭暈眼花嗎？（特別是下蹲起立時）",{female:"您的月經顏色淺淡而經量少嗎？限女性答",male:null},"您感覺肢體容易麻木嗎？","您的口唇顏色淡白嗎？","您的指甲顏色淡白嗎？","您的舌體顏色淡白嗎？","您的睡眠品質不好或容易多夢嗎？"],qiYu:["您感到悶悶不樂、情緒低沉嗎？","您容易精神緊張、焦慮不安嗎？","您多愁善感、感情脆弱嗎？","您容易感到害怕或受到驚嚇嗎？","您脅肋部或乳房脹痛嗎？","您無緣無故嘆氣嗎？","您咽喉部有異物感，且吐之不出、咽之不下嗎？"],xueYu:["您的皮膚在不知不覺中會出現青紫瘀斑（皮下出血）嗎？","您兩顴部有細微紅絲嗎？","您身體上有哪裡疼痛嗎？","您面色晦黯或容易出現褐斑嗎？","您容易有黑眼圈嗎？","您容易忘事（健忘）嗎？","您口唇顏色偏黯嗎？"],pingHe:["您精力充沛嗎？","您容易疲乏嗎？","您說話聲音低弱無力嗎？","您感到悶悶不樂、情緒低沉嗎？","您比一般人耐受不了寒冷（冬天的寒冷，夏天的冷氣空調、電扇等）嗎？","您能適應外界自然和社會環境的變化嗎？","您容易失眠嗎？"]};
+const reversePingHe=[1,2,3,4,6];
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");scrollTo(0,0)}
+function selectGender(g,e){gender=g;document.querySelectorAll(".genderChoice").forEach(c=>c.classList.remove("selected"));e.classList.add("selected");document.getElementById("genderNext").disabled=false}
+function cleanQs(k){return stage2[k].map(q=>typeof q==="string"?q:(q[gender]||null)).filter(Boolean)}
+function makeStepper(a){let s="";for(let i=1;i<=5;i++)s+=`<div class="step ${i===a?'active':''}">${i}</div>`;return s}
+function startStage1(){mode="stage1";current=0;answers=[];renderQ();go("question")}
+function renderQ(){
+ let qs,key,active,label,role;
+ if(mode==="stage1"){qs=stage1;key=typeMap[Math.floor(current/2)]?.key||"qiXu";active=2;label=`第 ${current+1} 題（共 16 題）`;role=(current%2===0)?"1":"2"}
+ else{key=stage2Queue[0];qs=cleanQs(key);active=key==="pingHe"?5:3;label=`${meta[key].name}問卷（${current+1}/${qs.length}）`;role=(current < qs.length/2)?"1":"2"}
+ document.getElementById("stepper").innerHTML=makeStepper(active);
+ document.getElementById("qCount").innerText=label;
+ document.getElementById("progressBar").style.width=((current+1)/qs.length*100)+"%";
+ document.getElementById("mascot").innerHTML=`<img src="${imageOf(key,role)}" alt="${meta[key].animal}">`;
+ document.getElementById("qText").innerText=qs[current];
+ document.getElementById("animalTip").innerText=meta[key].tip;
+ let box=document.getElementById("scale");box.innerHTML="";
+ for(let i=1;i<=5;i++){let w=document.createElement("div");w.className="scoreWrap";w.innerHTML=`<div class="scoreNum">${i}</div><button class="scoreBtn ${answers[current]===i?'selected':''}"></button><div class="scoreLabel">${labels[i-1]}</div>`;w.onclick=()=>{answers[current]=i;renderQ()};box.appendChild(w)}
+ document.getElementById("nextBtn").innerText=current===qs.length-1?"完成":"下一題"
+}
+function prevQ(){if(current>0){current--;renderQ()}}
+function nextQ(){let qs=mode==="stage1"?stage1:cleanQs(stage2Queue[0]);if(!answers[current]){alert("請先選擇 1～5 分");return}if(current<qs.length-1){current++;renderQ();return}mode==="stage1"?finishStage1():finishStage2One()}
+function finishStage1(){
+ let scores=typeMap.map(t=>{let score=t.qs.reduce((a,i)=>a+answers[i],0);return {...meta[t.key],key:t.key,score}});
+ let max=Math.max(...scores.map(s=>s.score));stage2Queue=scores.filter(s=>s.score===max).map(s=>s.key);
+ document.getElementById("scoreTable").innerHTML=`<table class="table">`+scores.map(s=>`<tr><td><img class="mini" src="${imageOf(s.key,'1')}">${s.name}</td><td><div class="track"><div class="fill" style="width:${s.score*10}%"></div></div></td><td>${s.score}分</td></tr>`).join("")+`</table>`;
+ document.getElementById("stage1Conclusion").innerHTML=`最高分體質：<b>${stage2Queue.map(k=>meta[k].name).join("、")}</b><br>若同分，系統會全部進入第二階段。`;
+ document.getElementById("resultAnimalPreview").innerHTML=`<img src="${imageOf(stage2Queue[0],'3')}" alt="">`;
+ go("stage1Result")
+}
+function startStage2(){stage2Results=[];answers=[];current=0;mode="stage2";renderQ();go("question")}
+function finishStage2One(){
+ let key=stage2Queue.shift(),qs=cleanQs(key),raw=0;
+ answers.forEach((v,i)=>raw+=(key==="pingHe"&&reversePingHe.includes(i))?6-v:v);
+ let score=Math.round(((raw-qs.length)/(qs.length*4))*100);
+ let judge=(key==="pingHe"?(score>=60?"是":"否"):(score>40?"是":(score>=30?"傾向是":"否")));
+ stage2Results.push({...meta[key],key,score,judge,raw,n:qs.length});
+ if(stage2Queue.length){answers=[];current=0;renderQ();return}
+ let valid=stage2Results.filter(r=>r.key==="pingHe"?r.score>=60:r.score>=30).sort((a,b)=>b.score-a.score);
+ if(valid.length===0){stage2Queue=["pingHe"];answers=[];current=0;mode="stage2";renderQ();return}
+ showFinal(valid,stage2Results)
+}
+function showFinal(validResults,all){
+ lastValidResults=validResults;
+ const best=validResults[0];
+ const names=validResults.map(r=>r.name).join("、");
+ document.getElementById("finalMascot").innerHTML=`<img src="${imageOf(best.key,'3')}" alt="${best.animal}">`;
+ document.getElementById("adviceMascot").innerHTML=validResults.map(r=>`<img src="${imageOf(r.key,'4')}" alt="${r.animal}" style="max-width:${validResults.length>1?'45%':'100%'};margin:3px">`).join("");
+ document.getElementById("finalTitle").innerHTML=`<span class="sparkleText">您的體質探索結果</span><br><span class="typeNames">${names}</span><br><span class="animalLine">${validResults.map(r=>r.animal+"夥伴").join("、")}</span>`;
+ document.getElementById("finalScore").innerText=validResults.length===1?`${best.score}分`:`共 ${validResults.length} 種`;
+ document.getElementById("finalJudge").innerText=validResults.length===1?`判定結果：${best.judge}`:`所有成立／傾向成立的體質如下`;
+ document.getElementById("finalDetails").innerHTML=`<div class="posterRibbon">探索體質 × 認識自己 × 養生保健</div><div class="softTable">`+all.map(r=>`<div class="scoreRow"><span><img class="mini" src="${imageOf(r.key,'1')}">${r.name}</span><b>${r.score}分</b><em>${r.judge}</em></div>`).join("")+`</div><div class="disclaimer">計算公式：[(總分－題數)/(題數×4)]×100；平和體質需 ≥60 分才成立。</div>`;
+ document.getElementById("finalAdvice").innerHTML=validResults.map(r=>`<div class="advicePoster"><div class="mascot adviceMascot"><img src="${imageOf(r.key,'4')}" alt="${r.animal}"></div><h3>${r.name}｜${r.animal}夥伴</h3><ul class="smallList">`+r.traits.map(t=>`<li>${t}</li>`).join("")+`</ul>`+r.advice.map((a,i)=>`<div class="advice"><div class="iconBox">${["食","茶","養"][i]}</div><div>${a}</div></div>`).join("")+`</div>`).join("");
+ go("final")
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+ const chars = String(text).split("");
+ let line="";
+ for(let n=0;n<chars.length;n++){
+   const testLine=line+chars[n];
+   if(ctx.measureText(testLine).width>maxWidth && n>0){
+     ctx.fillText(line,x,y); line=chars[n]; y+=lineHeight;
+   }else line=testLine;
+ }
+ ctx.fillText(line,x,y);
+ return y+lineHeight;
+}
+function loadImageForCanvas(src){
+ return new Promise((resolve,reject)=>{
+   const img=new Image();
+   img.crossOrigin="anonymous";
+   img.onload=()=>resolve(img);
+   img.onerror=reject;
+   img.src=src;
+ });
+}
+async function downloadResultCard(){
+ if(!lastValidResults || !lastValidResults.length){alert("尚未產生結果");return}
+ const best=lastValidResults[0];
+ const canvas=document.createElement("canvas");
+ canvas.width=1080; canvas.height=1600;
+ const ctx=canvas.getContext("2d");
+ const grad=ctx.createLinearGradient(0,0,0,1600);
+ grad.addColorStop(0,"#fff8dc"); grad.addColorStop(.55,"#f4f8df"); grad.addColorStop(1,"#fff3d2");
+ ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1600);
+ ctx.fillStyle="rgba(125,169,91,.22)";
+ for(let i=0;i<24;i++){const x=(i*113)%1080,y=(i*197)%1600;ctx.beginPath();ctx.ellipse(x,y,24,10,Math.PI/5,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle="#2f7442"; ctx.textAlign="center"; ctx.font="700 56px 'Microsoft JhengHei', sans-serif";
+ ctx.fillText("我的中醫體質探索卡",540,105);
+ ctx.font="700 34px 'Microsoft JhengHei', sans-serif"; ctx.fillStyle="#8a5a2c";
+ ctx.fillText("Chinese Medicine Carnival",540,155);
+ try{const img=await loadImageForCanvas(imageOf(best.key,'3'));const maxW=520,maxH=380;let s=Math.min(maxW/img.width,maxH/img.height);let dw=img.width*s,dh=img.height*s;ctx.drawImage(img,(1080-dw)/2,210,dw,dh);}catch(e){}
+ ctx.fillStyle="rgba(255,255,255,.72)"; roundRect(ctx,110,610,860,430,42,true,false);
+ ctx.textAlign="center"; ctx.fillStyle="#2f7442"; ctx.font="900 68px 'Microsoft JhengHei', sans-serif";
+ ctx.fillText(lastValidResults.map(r=>r.name).join("、"),540,705);
+ ctx.font="700 40px 'Microsoft JhengHei', sans-serif"; ctx.fillStyle="#3c3328";
+ ctx.fillText(lastValidResults.length===1?`體質分數：${best.score}分｜判定：${best.judge}`:`共 ${lastValidResults.length} 種體質傾向`,540,770);
+ ctx.font="500 34px 'Microsoft JhengHei', sans-serif"; ctx.textAlign="left";
+ let y=850;
+ lastValidResults.forEach(r=>{ctx.fillStyle="#2f7442";ctx.font="700 34px 'Microsoft JhengHei', sans-serif";ctx.fillText(`${r.name}（${r.score}分｜${r.judge}）`,170,y);y+=52;});
+ ctx.fillStyle="#2f7442"; ctx.textAlign="center"; ctx.font="800 42px 'Microsoft JhengHei', sans-serif"; ctx.fillText("專屬養生提醒",540,1115);
+ ctx.fillStyle="#3c3328"; ctx.textAlign="left"; ctx.font="500 34px 'Microsoft JhengHei', sans-serif"; y=1180;
+ best.advice.slice(0,3).forEach(a=>{y=wrapText(ctx,"• "+a.replace(/^.*?：/,""),150,y,780,48)+8;});
+ ctx.textAlign="center"; ctx.fillStyle="#807867"; ctx.font="500 28px 'Microsoft JhengHei', sans-serif";
+ ctx.fillText("三義慈濟中醫醫院｜健康臺灣深耕計畫",540,1510);
+ ctx.fillText(new Date().toLocaleDateString("zh-TW"),540,1550);
+ const link=document.createElement("a"); link.download=`中醫體質探索卡_${best.name}.png`; link.href=canvas.toDataURL("image/png"); link.click();
+}
+function roundRect(ctx,x,y,w,h,r,fill,stroke){if(w<2*r)r=w/2;if(h<2*r)r=h/2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill)ctx.fill();if(stroke)ctx.stroke();}
+
+function restart(){gender=null;stage2Queue=[];stage2Results=[];answers=[];current=0;document.querySelectorAll(".genderChoice").forEach(c=>c.classList.remove("selected"));document.getElementById("genderNext").disabled=true;go("home")}
+
+</script>
+</body></html>
